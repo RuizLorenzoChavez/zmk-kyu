@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: MIT
 
 // Default mouse scroll and movement speeds
-#define ZMK_POINTING_DEFAULT_MOVE_VAL 800  
-#define ZMK_POINTING_DEFAULT_SCRL_VAL 20  
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 800
+#define ZMK_POINTING_DEFAULT_SCRL_VAL 20
 
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
@@ -29,7 +29,7 @@
     ignore-modifiers;
 };
 
-// Home row mods macro
+// Layer definitions
 #define MAC 0
 #define NUM 1
 #define SYM 2
@@ -40,6 +40,7 @@
 / {
     combos {
         compatible = "zmk,combos";
+
         lesc {
             timeout-ms = <270>;
             slow-release;
@@ -61,7 +62,7 @@
             slow-release;
             key-positions = <30 31>;
             bindings = <&kp SPACE>;
-            layers = <NUM SYM MAC >;
+            layers = <NUM SYM MAC>;
         };
 
         bacc {
@@ -97,7 +98,6 @@
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>, <&macro_tap &kp END>, <&macro_release &kp LSHFT>, <&macro_tap &kp BSPC>;
         };
-
     };
 
     behaviors {
@@ -110,7 +110,7 @@
             tapping-term-ms = <160>;
             quick-tap-ms = <150>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = < 5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 32 33 >; // List of keys on the right side of the keyboard
+            hold-trigger-key-positions = <5 6 7 8 9 15 16 17 18 19 25 26 27 28 29 32 33>;
             hold-trigger-on-release;
         };
 
@@ -122,7 +122,7 @@
             tapping-term-ms = <160>;
             quick-tap-ms = <150>;
             bindings = <&kp>, <&kp>;
-            hold-trigger-key-positions = < 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31 >; // List of keys on the left side of the keyboard
+            hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31>;
             hold-trigger-on-release;
         };
 
@@ -136,14 +136,14 @@
             bindings = <&kp>, <&kp>;
         };
 
-         hmc: home_row_mod_caps {
+        hmc: home_row_mod_shift {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             require-prior-idle-ms = <70>;
             tapping-term-ms = <200>;
             quick-tap-ms = <100>;
-            bindings = <&caps_word>, <&kp>;
+            bindings = <&kp>, <&kp>;
         };
 
         // COL TAP DANCE
@@ -153,13 +153,13 @@
             tapping-term-ms = <250>;
             bindings = <&kp DOT>, <&kp SQT>;
         };
+
         duo: dqt_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <250>;
             bindings = <&kp COMMA>, <&kp DQT>;
         };
-
 
         // COL MORPH MOD
         marks: marks_morph {
@@ -203,56 +203,56 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp LEFT>, <&kp LC(LEFT)>, <&kp LS(LC(LEFT))>, <&kp LG(LEFT)>; 
+            bindings = <&kp LEFT>, <&kp LC(LEFT)>, <&kp LS(LC(LEFT))>, <&kp LG(LEFT)>;
         };
 
         sup_rt: right_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp RIGHT>, <&kp LC(RIGHT)>, <&kp LS(LC(RIGHT))>, <&kp LG(RIGHT)>; 
+            bindings = <&kp RIGHT>, <&kp LC(RIGHT)>, <&kp LS(LC(RIGHT))>, <&kp LG(RIGHT)>;
         };
 
         sup_up: up_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp UP>, <&kp LC(UP)>, <&kp LS(LC(UP))>, <&kp LG(UP)>; 
+            bindings = <&kp UP>, <&kp LC(UP)>, <&kp LS(LC(UP))>, <&kp LG(UP)>;
         };
 
         sup_dn: down_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp DOWN>, <&kp LC(DOWN)>, <&kp LS(LC(DOWN))>, <&kp LG(DOWN)>; 
+            bindings = <&kp DOWN>, <&kp LC(DOWN)>, <&kp LS(LC(DOWN))>, <&kp LG(DOWN)>;
         };
 
         sup_mlf: mac_left_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp LEFT>, <&kp LA(LEFT)>, <&kp LS(LA(LEFT))>, <&kp LC(LA(LEFT))>; 
+            bindings = <&kp LEFT>, <&kp LA(LEFT)>, <&kp LS(LA(LEFT))>, <&kp LC(LA(LEFT))>;
         };
 
         sup_mrt: mac_right_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp RIGHT>, <&kp LA(RIGHT)>, <&kp LS(LA(RIGHT))>, <&kp LC(LA(RIGHT))>; 
+            bindings = <&kp RIGHT>, <&kp LA(RIGHT)>, <&kp LS(LA(RIGHT))>, <&kp LC(LA(RIGHT))>;
         };
 
-       sup_mup: mac_up_dance {
+        sup_mup: mac_up_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp UP>, <&kp LA(UP)>, <&kp LS(LA(UP))>, <&kp LC(LA(UP))>; 
+            bindings = <&kp UP>, <&kp LA(UP)>, <&kp LS(LA(UP))>, <&kp LC(LA(UP))>;
         };
 
         sup_mdn: mac_down_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp DOWN>, <&kp LA(DOWN)>, <&kp LS(LA(DOWN))>, <&kp LC(LA(DOWN))>; 
+            bindings = <&kp DOWN>, <&kp LA(DOWN)>, <&kp LS(LA(DOWN))>, <&kp LC(LA(DOWN))>;
         };
 
         sup_ho: home_dance {
@@ -261,7 +261,7 @@
             tapping-term-ms = <300>;
             bindings = <&kp HOME>, <&kp LS(HOME)>;
         };
-        
+
         sup_en: end_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -348,10 +348,12 @@
 
     conditional_layers {
         compatible = "zmk,conditional-layers";
+
         blu_layer {
-            if-layers = <FUN NAV>;
+            if-layers = <FUN MAV>;
             then-layer = <BLU>;
         };
+
         mlu_layer {
             if-layers = <FUN MAV>;
             then-layer = <BLU>;
@@ -360,20 +362,17 @@
 
     keymap {
         compatible = "zmk,keymap";
-        
+
         MAC_layer {
-            display-name = "_MAC";
             bindings = <
             &kp Q           &kp W           &kp E               &kp R               &kp T                   &kp Y           &kp U           &kp I           &kp O           &kp P
-            &hml LCTRL A    &hml LALT S    &hml LGUI D         &hml LSHFT F        &hmc 0 G                &hmc 0 H        &hmr RSHFT J    &hmr RGUI K     &hmr RALT L     &hmr RCTRL SEMI
+            &hml LCTRL A    &hml LALT S     &hml LGUI D         &hml LSHFT F        &hmc LSHFT G            &hmc RSHFT H    &hmr RSHFT J    &hmr RGUI K     &hmr RALT L     &hmr RCTRL SEMI
             &kp Z           &kp X           &kp C               &kp V               &kp B                   &kp N           &kp M           &duo            &uno            &marks
                                                                 &ltc FUN TAB        &ltc NUM SPACE          &ltc SYM ENTER  &mtap MAV 0
             >;
         };
 
-
         NUM_layer {
-            display-name = "_NUM";
             bindings = <
             &kp N0          &kp N9          &kp N8              &kp N7              &kp N6                  &trans          &trans          &trans          &trans          &trans
             &kp N1          &kp N2          &kp N3              &kp N4              &kp N5                  &trans          &trans          &trans          &trans          &trans
@@ -381,9 +380,8 @@
                                                                 &kp LCTRL           &trans                  &trans          &none
             >;
         };
-        
+
         SYM_layer {
-            display-name = "_SYM";
             bindings = <
             &trans          &trans          &trans              &trans              &trans                  &kp HASH        &min_und        &eq_plus        &kp PRCNT       &kp STAR
             &trans          &trans          &trans              &trans              &trans                  &kp DLLR        &close_b        &open_b         &kp AMPS        &kp AT
@@ -393,27 +391,24 @@
         };
 
         MAV_layer {
-            display-name = "_MAV";
             bindings = <
             &mkp MB2        &mkp MB4        &mmv MOVE_UP        &mkp MB5            &none                   &kp LG(X)       &kp LG(LEFT)    &sup_mup        &kp LG(RIGHT)   &kp LG(A)
-            &mkp MB1        &mmv MOVE_LEFT  &mmv MOVE_DOWN      &mmv MOVE_RIGHT     &mkp MB3                &kp LG(C)       &sup_mlf        &sup_mdn        &sup_mrt         &kp LSHFT
+            &mkp MB1        &mmv MOVE_LEFT  &mmv MOVE_DOWN      &mmv MOVE_RIGHT     &mkp MB3                &kp LG(C)       &sup_mlf        &sup_mdn        &sup_mrt        &kp LSHFT
             &msc SCRL_LEFT  &msc SCRL_RIGHT &msc SCRL_DOWN      &msc SCRL_UP        &none                   &kp PSCRN       &kp LG(UP)      &kp LG(BSPC)    &kp LG(DOWN)    &kp LG(V)
                                                                 &trans              &kp LGUI                &none           &trans
             >;
         };
 
         FUN_layer {
-            display-name = "_FUN";
             bindings = <
             &kp F10         &kp F9          &kp F8              &kp F7              &kp F6                  &tog MAC        &kp C_BRI_UP    &kp C_BRI_DN    &kp C_BRI_MIN   &none
-            &kp F1          &kp F2          &kp F3              &kp F4              &kp F5                  &tog QWE        &kp C_VOL_UP    &kp C_VOL_DN    &kp C_MUTE      &none
+            &kp F1          &kp F2          &kp F3              &kp F4              &kp F5                  &tog NUM        &kp C_VOL_UP    &kp C_VOL_DN    &kp C_MUTE      &none
             &kp F11         &kp F12         &kp LGUI            &kp LCTRL           &kp LSHFT               &none           &kp C_PREV      &kp C_NEXT      &kp C_PP        &none
-                                                                &trans              &sl REV                 &none           &trans
+                                                                &trans              &sl SYM                 &none           &trans
             >;
         };
 
         BLU_layer {
-            display-name = "_BLU";
             bindings = <
             &kp B           &none           &bt BT_CLR_ALL      &bt BT_CLR          &none                   &bt BT_DISC 4   &bt BT_DISC 3   &bt BT_DISC 2   &bt BT_DISC 1   &bt BT_DISC 0
             &none           &none           &bt BT_PRV          &bt BT_NXT          &none                   &bt BT_SEL 4    &bt BT_SEL 3    &bt BT_SEL 2    &bt BT_SEL 1    &bt BT_SEL 0
