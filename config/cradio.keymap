@@ -231,28 +231,28 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp LEFT>, <&kp LA(LEFT)>, <&kp LS(LA(LEFT))>, <&kp LC(LA(LEFT))>;
+            bindings = <&kp LEFT>, <&kp LA(LEFT)>, <&kp LS(LA(LEFT))>;
         };
 
         sup_mrt: mac_right_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp RIGHT>, <&kp LA(RIGHT)>, <&kp LS(LA(RIGHT))>, <&kp LC(LA(RIGHT))>;
+            bindings = <&kp RIGHT>, <&kp LA(RIGHT)>, <&kp LS(LA(RIGHT))>;
         };
 
         sup_mup: mac_up_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp UP>, <&kp LA(UP)>, <&kp LS(LA(UP))>, <&kp LC(LA(UP))>;
+            bindings = <&kp UP>, <&kp LA(UP)>, <&kp LS(LA(UP))>;
         };
 
         sup_mdn: mac_down_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp DOWN>, <&kp LA(DOWN)>, <&kp LS(LA(DOWN))>, <&kp LC(LA(DOWN))>;
+            bindings = <&kp DOWN>, <&kp LA(DOWN)>, <&kp LS(LA(DOWN))>;
         };
 
         sup_ho: home_dance {
@@ -401,10 +401,10 @@
 
         FUN_layer {
             bindings = <
-            &kp F10         &kp F9          &kp F8              &kp F7              &kp F6                  &tog MAC        &kp C_BRI_UP    &kp C_BRI_DN    &kp C_BRI_MIN   &none
-            &kp F1          &kp F2          &kp F3              &kp F4              &kp F5                  &tog NUM        &kp C_VOL_UP    &kp C_VOL_DN    &kp C_MUTE      &none
+            &kp F10         &kp F9          &kp F8              &kp F7              &kp F6                  &none           &kp C_BRI_UP    &kp C_BRI_DN    &kp C_BRI_MIN   &none
+            &kp F1          &kp F2          &kp F3              &kp F4              &kp F5                  &none           &kp C_VOL_UP    &kp C_VOL_DN    &kp C_MUTE      &none
             &kp F11         &kp F12         &kp LGUI            &kp LCTRL           &kp LSHFT               &none           &kp C_PREV      &kp C_NEXT      &kp C_PP        &none
-                                                                &trans              &sl SYM                 &none           &trans
+                                                                &trans              &none                   &none           &trans
             >;
         };
 
