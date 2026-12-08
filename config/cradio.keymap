@@ -75,7 +75,17 @@
     };
 
     macros {
-        
+        homewrd: select_to_home {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp LEFT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+        };
+
+        endwrd: select_to_end {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp RIGHT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+        };
 
         scrn_cap: screen_capture {
             compatible = "zmk,behavior-macro";
@@ -243,14 +253,14 @@
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp HOME>, <&kp LS(HOME)>;
+            bindings = <&kp LG(LEFT)>, <&homewrd>;
         };
 
-        sup_en: end_dance {
+        sup_en: mac_end_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp END>, <&kp LS(END)>;
+            bindings = <&kp LG(RIGHT)>, <&endwrd>;
         };
 
         sup_pu: page_up_dance {
@@ -334,7 +344,7 @@
         MAC_layer {
             bindings = <
             &kp Q           &kp W           &kp E               &kp R               &kp T                   &kp Y           &kp U           &kp I           &kp O           &kp P
-            &hml LCTRL A    &hml LALT S     &hml LGUI D         &hml LSHFT F        &hmc 0 G            &hmc 0 H    &hmr RSHFT J    &hmr RGUI K     &hmr RALT L     &hmr RCTRL SEMI
+            &hml LCTRL A    &hml LALT S     &hml LGUI D         &hml LSHFT F        &hmc 0 G                &hmc 0 H        &hmr RSHFT J    &hmr RGUI K     &hmr RALT L     &hmr RCTRL SEMI
             &kp Z           &kp X           &kp C               &kp V               &kp B                   &kp N           &kp M           &duo            &uno            &marks
                                                                 &ftap FUN 0         &ltc NUM SPACE          &ltc SYM ENTER  &mtap MAV 0
             >;
