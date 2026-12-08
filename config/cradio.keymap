@@ -87,6 +87,18 @@
             bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp RIGHT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
+        upwrd: select_page_up {
+            compatible = "zmk, behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp UP>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+        };
+
+        downwrd: select_page_down {
+            compatible = "zmk, behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp DOWN>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+        };
+
         scrn_cap: screen_capture {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -256,25 +268,25 @@
             bindings = <&kp LG(LEFT)>, <&homewrd>;
         };
 
-        sup_en: mac_end_dance {
+        sup_men: mac_end_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
             bindings = <&kp LG(RIGHT)>, <&endwrd>;
         };
 
-        sup_pu: page_up_dance {
+        sup_mpu: mac_page_up_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp PG_UP>, <&kp LC(PG_UP)>, <&kp LS(PG_UP)>;
+            bindings = <&kp LG(UP)>, <&upwrd>;
         };
 
-        sup_pd: page_down_dance {
+        sup_mpd: mac_page_down_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <300>;
-            bindings = <&kp PG_DN>, <&kp LC(PG_DN)>, <&kp LS(PG_DN)>;
+            bindings = <&kp LG(DOWN)>, <&downwrd>;
         };
 
         // THUMB CLUSTER TAP DANCE
@@ -370,9 +382,9 @@
 
         MAV_layer {
             bindings = <
-            &mkp MB2        &mkp MB4        &mmv MOVE_UP        &mkp MB5            &none                   &kp LG(X)       &kp LG(LEFT)    &sup_mup        &kp LG(RIGHT)   &kp LG(A)
+            &mkp MB2        &mkp MB4        &mmv MOVE_UP        &mkp MB5            &none                   &kp LG(X)       &sup_mho        &sup_mup        &sup_men        &kp LG(A)
             &mkp MB1        &mmv MOVE_LEFT  &mmv MOVE_DOWN      &mmv MOVE_RIGHT     &mkp MB3                &kp LG(C)       &sup_mlf        &sup_mdn        &sup_mrt        &kp LSHFT
-            &msc SCRL_LEFT  &msc SCRL_RIGHT &msc SCRL_DOWN      &msc SCRL_UP        &none                   &scrn_cap       &kp LG(UP)      &kp DEL         &kp LG(DOWN)    &kp LG(V)
+            &msc SCRL_LEFT  &msc SCRL_RIGHT &msc SCRL_DOWN      &msc SCRL_UP        &none                   &scrn_cap       &sup_mpu        &kp DEL         &sup_mpd        &kp LG(V)
                                                                 &trans              &kp LGUI                &none           &trans
             >;
         };
