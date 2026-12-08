@@ -103,7 +103,7 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_tap &kp N4>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>;
-        }
+        };
     };
 
     behaviors {
@@ -310,6 +310,7 @@
             tapping-term-ms = <270>;
             bindings = <&kp BSPC>, <&kp LA(BSPC)>, <&kp LG(BSPC)>;
         };
+
 
         // THUMB CLUSTERS LAYER TAP
         ftap: fun_tap {
