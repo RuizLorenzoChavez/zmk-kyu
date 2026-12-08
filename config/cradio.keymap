@@ -88,13 +88,13 @@
         };
 
         upwrd: select_page_up {
-            compatible = "zmk, behavior-macro";
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp UP>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
         downwrd: select_page_down {
-            compatible = "zmk, behavior-macro";
+            compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp DOWN>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
@@ -130,16 +130,6 @@
             bindings = <&kp>, <&kp>;
             hold-trigger-key-positions = <0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 30 31>;
             hold-trigger-on-release;
-        };
-
-        hmg: home_row_mod_gui {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "tap-preferred";
-            require-prior-idle-ms = <70>;
-            tapping-term-ms = <200>;
-            quick-tap-ms = <100>;
-            bindings = <&kp>, <&kp>;
         };
 
         hmc: home_row_mod_shift {
@@ -344,10 +334,6 @@
             then-layer = <BLU>;
         };
 
-        mlu_layer {
-            if-layers = <FUN MAV>;
-            then-layer = <BLU>;
-        };
     };
 
     keymap {
