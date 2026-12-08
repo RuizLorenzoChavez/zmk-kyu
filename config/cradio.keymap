@@ -78,25 +78,25 @@
         homewrd: select_to_home {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp LEFT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_tap &kp LEFT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
         endwrd: select_to_end {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp RIGHT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_tap &kp RIGHT>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
         upwrd: select_page_up {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp UP>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_tap &kp UP>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
         downwrd: select_page_down {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_Tap &kp DOWN>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
+            bindings = <&macro_press &kp LSHFT>, <&macro_press &kp LGUI>, <&macro_tap &kp DOWN>, <&macro_release &kp LSHFT>, <&macro_release &kp LGUI>; 
         };
 
         scrn_cap: screen_capture {
@@ -195,34 +195,6 @@
         };
 
         // NAV TAP DANCE
-        sup_lf: left_dance {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp LEFT>, <&kp LC(LEFT)>, <&kp LS(LC(LEFT))>, <&kp LG(LEFT)>;
-        };
-
-        sup_rt: right_dance {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp RIGHT>, <&kp LC(RIGHT)>, <&kp LS(LC(RIGHT))>, <&kp LG(RIGHT)>;
-        };
-
-        sup_up: up_dance {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp UP>, <&kp LC(UP)>, <&kp LS(LC(UP))>, <&kp LG(UP)>;
-        };
-
-        sup_dn: down_dance {
-            compatible = "zmk,behavior-tap-dance";
-            #binding-cells = <0>;
-            tapping-term-ms = <300>;
-            bindings = <&kp DOWN>, <&kp LC(DOWN)>, <&kp LS(LC(DOWN))>, <&kp LG(DOWN)>;
-        };
-
         sup_mlf: mac_left_dance {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
